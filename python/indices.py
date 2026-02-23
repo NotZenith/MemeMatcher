@@ -1,0 +1,10 @@
+﻿class LandmarkIndices:
+    LEFT_EYE_UPPER = [159, 145, 158]
+    LEFT_EYE_LOWER = [23, 27, 133]
+    RIGHT_EYE_UPPER = [386, 374, 385]
+    RIGHT_EYE_LOWER = [253, 257, 362]
+    LEFT_EYEBROW = [70, 63, 105, 66, 107]
+    RIGHT_EYEBROW = [300, 293, 334, 296, 336]
+    MOUTH_OUTER = [61, 291, 39, 181, 0, 17, 269, 405]
+    MOUTH_INNER = [78, 308, 95, 88]
+    NOSE_TIP = 4
