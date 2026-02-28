@@ -16,6 +16,7 @@ class MemeMatcherApp:
         self._load_database()
         self.current_idx, self.last_change = None, 0
         self.prev_time = time.time()
+        os.makedirs("matches", exist_ok=True)
 
     def _load_database(self):
         if os.path.exists("meme_features_cache.pkl"):
@@ -45,7 +46,7 @@ class MemeMatcherApp:
             frame = cv2.flip(frame, 1)
             frame_id += 1
             curr_time = time.time()
-            fps = 1 / (curr_time - self.prev_time)
+            fps = 1 / max(1e-6, curr_time - self.prev_time)
             self.prev_time = curr_time
             
             if frame_id % Config.FRAME_SKIP == 0:
@@ -54,13 +55,18 @@ class MemeMatcherApp:
                 if idx is not None and (curr_time - self.last_change > Config.MIN_DISPLAY_TIME):
                     self.current_idx, self.last_change = idx, curr_time
 
+            display = frame
             if self.current_idx is not None:
                 meme = self.memes[self.current_idx]
                 display = UIManager.draw_overlay(frame, meme['image'], meme['name'], 85.0, fps)
-                cv2.imshow("MemeMatcher", display)
-            else:
-                cv2.imshow("MemeMatcher", frame)
-            if cv2.waitKey(1) & 0xFF == ord('q'): break
+            
+            cv2.imshow("MemeMatcher", display)
+            key = cv2.waitKey(1) & 0xFF
+            if key == ord('s') and self.current_idx is not None:
+                fname = f"matches/match_{int(time.time())}.jpg"
+                cv2.imwrite(fname, display)
+                print(f"Saved snapshot to {fname}")
+            if key == ord('q'): break
         cap.release(); cv2.destroyAllWindows()
 
 if __name__ == "__main__":
